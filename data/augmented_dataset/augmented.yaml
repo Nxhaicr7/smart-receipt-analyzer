@@ -1,0 +1,35 @@
+# Augmented Receipt Dataset - YOLO Format
+# ========================================
+# Dataset đã được augment từ combined_dataset
+# Train: 774 → 2,226 images (x3)
+# Val: 193 → 579 images (x3)
+# Total: 967 → 2,805 images (x3)
+
+# Paths (relative to this file)
+path: /home/nxhai/Downloads/smart-receipt-analyzer/data/augmented_dataset
+train: images/train
+val: images/val
+
+# Classes
+names:
+  0: date
+  1: total
+
+# Number of classes
+nc: 2
+
+# Dataset info
+dataset_name: augmented_receipt_dataset
+version: 1.0
+augmentation: albumentations
+augmentations_per_image: 2
+original_dataset_size: 967
+augmented_dataset_size: 2805
+augmentation_techniques:
+  - GaussNoise / ISONoise
+  - MotionBlur / MedianBlur / Blur
+  - CLAHE / Sharpen / Emboss
+  - RandomBrightnessContrast
+  - HueSaturationValue
+  - ShiftScaleRotate (±2°)
+  - RandomShadow

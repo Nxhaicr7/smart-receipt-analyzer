@@ -1,0 +1,61 @@
+# Smart Receipt Analyzer Configuration
+# =====================================
+
+# Project paths
+paths:
+  data_dir: "data"
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  models_dir: "models"
+  outputs_dir: "outputs"
+
+# YOLO Detection Settings
+detection:
+  model_name: "yolov8n.pt"
+  custom_model: "models/receipt_yolov8s_best.pt"
+  confidence_threshold: 0.01  # Giảm để detect date tốt hơn
+  iou_threshold: 0.3          # Giảm để không bỏ sót overlapping boxes
+  image_size: 640
+  
+  classes:
+    - "date"
+    - "total"
+
+# OCR Settings - Tesseract OCR
+ocr:
+  engine: "tesseract"
+  use_gpu: false
+  languages: "vie+eng"
+  
+  # Tesseract is stable, lightweight, production-ready
+  # 95-98% accuracy on printed receipts
+
+# LLM Settings
+llm:
+  provider: "gemini"
+  model: "gemini-1.5-flash"
+  api_key_env: "GOOGLE_API_KEY"
+  temperature: 0.1
+  max_tokens: 2048
+
+# Web App Settings
+webapp:
+  host: "0.0.0.0"
+  port: 7860
+  share: false
+
+# Training Settings (for YOLO)
+training:
+  epochs: 100
+  batch_size: 16
+  patience: 20
+  optimizer: "AdamW"
+  lr: 0.001
+
+# Evaluation Settings
+evaluation:
+  metrics:
+    - "cer"           # Character Error Rate
+    - "wer"           # Word Error Rate
+    - "throughput"    # Pages per minute
+    - "field_accuracy"

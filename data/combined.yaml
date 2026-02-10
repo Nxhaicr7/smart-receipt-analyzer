@@ -1,0 +1,7 @@
+path: /home/nxhai/Downloads/smart-receipt-analyzer/data/combined_dataset
+train: images/train
+val: images/val
+
+names:
+  0: date
+  1: total

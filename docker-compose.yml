@@ -1,0 +1,57 @@
+services:
+  receipt-analyzer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: smart-receipt-analyzer:latest
+    container_name: receipt-analyzer
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./outputs:/app/outputs
+      - ./.env:/app/.env:ro
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:7860')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # GPU version (uncomment if you have NVIDIA GPU)
+  # receipt-analyzer-gpu:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   image: smart-receipt-analyzer:gpu
+  #   container_name: receipt-analyzer-gpu
+  #   runtime: nvidia
+  #   ports:
+  #     - "7860:7860"
+  #   volumes:
+  #     - ./outputs:/app/outputs
+  #     - ./.env:/app/.env:ro
+  #   environment:
+  #     - GOOGLE_API_KEY=${GOOGLE_API_KEY:-}
+  #     - NVIDIA_VISIBLE_DEVICES=all
+  #   restart: unless-stopped
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: 1
+  #             capabilities: [gpu]
+
+networks:
+  default:
+    name: receipt-analyzer-network
